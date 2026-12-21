@@ -1,5 +1,6 @@
 const { sequelize } = require('./CreateConnection');
 const { DataTypes } = require('sequelize');
+const bcrypt = require('bcrypt');
 
 // Data Types:
 // STRING - VARCHAR(255)
@@ -34,6 +35,12 @@ const User = sequelize.define(
     password: {
       type: DataTypes.STRING,
       // allowNull defaults to true
+      set(value) {
+        //// SETTER FUNCTION - it supports synchronous code and thats why we are calling synchronous methods
+        const salt = bcrypt.genSaltSync(12);
+        const hash = bcrypt.hashSync(value, salt);
+        this.setDataValue('password', hash);
+      },
     },
     age: {
       type: DataTypes.INTEGER,

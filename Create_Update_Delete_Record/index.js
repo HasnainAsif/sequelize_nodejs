@@ -4,20 +4,20 @@ const userQuery = runQuery(User);
 
 //////////////////////////////////////// CREATE SINGLE RECORD
 
-// //// Create a user by creating its instance
-// userQuery(async () => {
-//   const user = User.build({
-//     username: 'asssddd',
-//     password: '123456',
-//     age: 22,
-//     wittCodeRocks: false,
-//   });
-//   // if (user.age > 75) {
-//   //   user.old = true;
-//   // }
-//   const newUser = await user.save();
-//   console.log({ newUser: newUser.toJSON() }); // or console.log(newUser.dataValues);
-// });
+//// Create a user by creating its instance
+userQuery(async () => {
+  const user = User.build({
+    username: 'myname',
+    password: '123456',
+    age: 24,
+    wittCodeRocks: false,
+  });
+  // if (user.age > 75) {
+  //   user.old = true;
+  // }
+  const newUser = await user.save();
+  console.log({ newUser: newUser.toJSON() }); // or console.log(newUser.dataValues);
+});
 
 // // //// Another way to create single user
 // userQuery(async () => {
